@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface": "#e5e2e1",
+                    "on-background": "#e5e2e1",
+                    "on-primary-fixed": "#410000",
+                    "secondary-container": "#474747",
+                    "background": "#131313",
+                    "on-error-container": "#ffdad6",
+                    "on-secondary-container": "#b5b5b5",
+                    "on-primary-fixed-variant": "#930100",
+                    "tertiary-container": "#909191",
+                    "outline": "#b18780",
+                    "inverse-primary": "#c00100",
+                    "on-tertiary-container": "#282a2a",
+                    "surface-tint": "#ffb4a8",
+                    "surface-container": "#20201f",
+                    "error": "#ffb4ab",
+                    "surface-bright": "#393939",
+                    "secondary-fixed": "#e2e2e2",
+                    "primary-fixed": "#ffdad4",
+                    "on-tertiary": "#2f3131",
+                    "tertiary-fixed": "#e2e2e2",
+                    "on-surface-variant": "#ebbbb4",
+                    "secondary": "#c6c6c6",
+                    "on-secondary-fixed-variant": "#474747",
+                    "outline-variant": "#603e39",
+                    "surface-container-low": "#1c1b1b",
+                    "inverse-on-surface": "#313030",
+                    "inverse-surface": "#e5e2e1",
+                    "on-primary-container": "#5c0000",
+                    "primary-fixed-dim": "#ffb4a8",
+                    "on-tertiary-fixed-variant": "#454747",
+                    "on-primary": "#690100",
+                    "surface-container-highest": "#353535",
+                    "tertiary": "#c6c6c7",
+                    "secondary-fixed-dim": "#c6c6c6",
+                    "on-tertiary-fixed": "#1a1c1c",
+                    "primary": "#ffb4a8",
+                    "on-secondary": "#303030",
+                    "tertiary-fixed-dim": "#c6c6c7",
+                    "surface": "#131313",
+                    "on-error": "#690005",
+                    "surface-container-high": "#2a2a2a",
+                    "primary-container": "#ff5540",
+                    "surface-container-lowest": "#0e0e0e",
+                    "error-container": "#93000a",
+                    "surface-dim": "#131313",
+                    "on-secondary-fixed": "#1b1b1b",
+                    "surface-variant": "#353535"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "container-max": "1440px",
+                    "xs": "8px",
+                    "base": "4px",
+                    "md": "24px",
+                    "sm": "16px",
+                    "xl": "64px",
+                    "gutter": "20px",
+                    "lg": "40px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Space Grotesk"],
+                    "mono-data": ["Space Grotesk"],
+                    "body-md": ["Space Grotesk"],
+                    "body-lg": ["Space Grotesk"],
+                    "label-bold": ["Space Grotesk"],
+                    "headline-md": ["Space Grotesk"],
+                    "display-xl": ["Space Grotesk"]
+            },
+            "fontSize": {
+                    "headline-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "mono-data": ["14px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-bold": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                    "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "display-xl": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #000000;
+            color: #e5e2e1;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .carbon-texture {
+            background-image: linear-gradient(45deg, #0a0a0a 25%, transparent 25%), 
+                              linear-gradient(-45deg, #0a0a0a 25%, transparent 25%), 
+                              linear-gradient(45deg, transparent 75%, #0a0a0a 75%), 
+                              linear-gradient(-45deg, transparent 75%, #0a0a0a 75%);
+            background-size: 4px 4px;
+            background-color: #050505;
+        }
+        .technical-grid {
+            background-image: linear-gradient(#1a1a1a 1px, transparent 1px), linear-gradient(90deg, #1a1a1a 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body class="bg-black">
+<!-- TopNavBar -->
+<nav class="sticky top-0 z-50 border-b border-zinc-800 bg-black/90 backdrop-blur-md">
+<div class="flex justify-between items-center w-full px-6 py-4 max-w-[1440px] mx-auto">
+<div class="text-2xl font-black tracking-tighter text-white" href="../visuals/index.html">MEDECAR</div>
+<div class="hidden md:flex items-center space-x-8">
+<a class="font-['Space_Grotesk'] font-bold uppercase tracking-widest text-sm text-zinc-400 hover:text-white transition-colors" href="../visuals/diagnostic.html">Diagnóstico</a>
+<a class="font-['Space_Grotesk'] font-bold uppercase tracking-widest text-sm text-zinc-400 hover:text-white transition-colors" href="../visuals/index.html">Especialidades</a>
+<a class="font-['Space_Grotesk'] font-bold uppercase tracking-widest text-sm text-red-600 border-b-2 border-red-600 pb-1" href="../visuals/casos.html">Casos de Éxito</a>
+<a class="font-['Space_Grotesk'] font-bold uppercase tracking-widest text-sm text-zinc-400 hover:text-white transition-colors" href="../visuals/nosotros.html">Sobre Nosotros</a>
+</div>
+<button class="bg-[#FF0000] text-white px-6 py-2 text-sm font-bold tracking-widest uppercase rounded-[4px] hover:bg-white hover:text-black transition-all duration-150 active:scale-95">
+                WHATSAPP
+            </button>
+</div>
+</nav>
+<main class="technical-grid min-h-screen">
+<!-- Hero Section -->
+<header class="max-w-[1440px] mx-auto px-6 pt-24 pb-16">
+<div class="border-l-4 border-red-600 pl-6">
+<p class="text-red-600 font-mono-data text-mono-data uppercase mb-2 tracking-[0.2em]">Acceso Restringido // Nivel Técnico 5</p>
+<h1 class="font-display-xl text-display-xl text-white uppercase max-w-4xl">
+                    Evidencia de Precisión: <span class="text-red-600">Archivo de Laboratorio</span>
+</h1>
+</div>
+</header>
+<!-- Cases Grid -->
+<section class="max-w-[1440px] mx-auto px-6 pb-24">
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Case 1: Porsche -->
+<div class="carbon-texture border border-zinc-800 flex flex-col group">
+<div class="relative h-64 overflow-hidden border-b border-red-600">
+<img alt="Porsche 911 GT3 RS" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500 group-hover:scale-105" data-alt="high-performance white Porsche 911 GT3 RS on a professional dyno machine inside a dark technical laboratory with red neon accents" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCc922SZB_flB7MmZwVePSbKAgk76dYIitGrJChGXJdfUaXQzZfD2uXkT7U36iwqmtQbmUaCo5k27Wer7awpZ30A1qTiJdkWLEuBBnDF-aV0wrOGLPItJEm3osM1UO0KBWNeJBcdFcLGai_XTyNWuwCSqaTbBuoXc2iNNbWLu1urftF67gWn21Q21XB78PvE2V1-Z85bN2TwOsDLnL0ka2Hp_fs9h3ZFT1SBr4vyKN4wq9-p8g_Ch6LF0d3F1hGnvVNz6QAYhN9nmmr"/>
+<div class="absolute top-4 right-4 bg-red-600 text-white font-mono-data text-[10px] px-2 py-1 tracking-widest">PROTOCOLO: P911-ECU</div>
+</div>
+<div class="p-8 flex-1 flex flex-col">
+<h2 class="font-headline-md text-headline-md text-white mb-6">Porsche 911 GT3 RS: Mapeo de ECU y Termodinámica</h2>
+<div class="space-y-6 flex-1">
+<div>
+<h3 class="text-red-600 font-label-bold text-label-bold uppercase tracking-widest mb-2 flex items-center">
+<span class="material-symbols-outlined mr-2 text-sm">warning</span> Problema
+                                </h3>
+<p class="text-zinc-400 font-body-md text-body-md">Inestabilidad en la curva de par motor por encima de los 7,500 RPM y picos térmicos en el colector de admisión bajo condiciones de pista.</p>
+</div>
+<div>
+<h3 class="text-red-600 font-label-bold text-label-bold uppercase tracking-widest mb-2 flex items-center">
+<span class="material-symbols-outlined mr-2 text-sm">biotech</span> Diagnóstico
+                                </h3>
+<p class="text-zinc-400 font-body-md text-body-md">Análisis espectral de flujo de aire reveló turbulencia parásita. Telemetría de ECU mostraba retraso de encendido correctivo excesivo.</p>
+</div>
+<div>
+<h3 class="text-red-600 font-label-bold text-label-bold uppercase tracking-widest mb-2 flex items-center">
+<span class="material-symbols-outlined mr-2 text-sm">settings_input_component</span> Solución
+                                </h3>
+<p class="text-zinc-400 font-body-md text-body-md">Recalibración paramétrica de la gestión térmica y mapeo de inyección volumétrica de precisión en banco de pruebas 4WD.</p>
+</div>
+</div>
+<button class="mt-8 w-full border border-zinc-700 hover:border-red-600 text-white font-label-bold text-label-bold py-4 tracking-[0.2em] uppercase transition-all duration-300 flex items-center justify-center hover:bg-red-600">
+                            VER REPORTE DE LAB <span class="material-symbols-outlined ml-2">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Case 2: BMW -->
+<div class="carbon-texture border border-zinc-800 flex flex-col group">
+<div class="relative h-64 overflow-hidden border-b border-red-600">
+<img alt="BMW M4 Competition" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500 group-hover:scale-105" data-alt="Modern dark grey BMW M4 Competition in a clean mechanical garage with specialized tools and blue work lights reflected on the floor" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJ7hKp6EdoAySXrqw9ueY7OcN_ysBO2kPI2bbJ6hhG5U9kGfkngz4m_ZZzzR01hgUfYA07E1oETCrws4qlQXjqz86ScuO0jgUzwiSwKVXieJwjd_QIZtXhb9M0w77K1oZ0ME3oCWbACYPjZtFmHgXq1wX29sJlc2E5saviTJGVB5YawjuFkkH_3z8ApHXOrOePmeyzJz8c5Z0V6haWdZ3T9D32uPjVXYBM8epijsd9cdDhYYoJzVvPMdnmyqsYOC9zhRupRWVPuQWm"/>
+<div class="absolute top-4 right-4 bg-red-600 text-white font-mono-data text-[10px] px-2 py-1 tracking-widest">PROTOCOLO: M4-DCT</div>
+</div>
+<div class="p-8 flex-1 flex flex-col">
+<h2 class="font-headline-md text-headline-md text-white mb-6">BMW M4 Competition: Calibración de Transmisión DCT</h2>
+<div class="space-y-6 flex-1">
+<div>
+<h3 class="text-red-600 font-label-bold text-label-bold uppercase tracking-widest mb-2 flex items-center">
+<span class="material-symbols-outlined mr-2 text-sm">warning</span> Problema
+                                </h3>
+<p class="text-zinc-400 font-body-md text-body-md">Deslizamiento intermitente en el paso de 2ª a 3ª velocidad bajo carga máxima y latencia en el modo manual secuencial.</p>
+</div>
+<div>
+<h3 class="text-red-600 font-label-bold text-label-bold uppercase tracking-widest mb-2 flex items-center">
+<span class="material-symbols-outlined mr-2 text-sm">biotech</span> Diagnóstico
+                                </h3>
+<p class="text-zinc-400 font-body-md text-body-md">Desequilibrio de presiones hidráulicas en el paquete de embragues. Degradación prematura detectada mediante análisis químico de fluido.</p>
+</div>
+<div>
+<h3 class="text-red-600 font-label-bold text-label-bold uppercase tracking-widest mb-2 flex items-center">
+<span class="material-symbols-outlined mr-2 text-sm">settings_input_component</span> Solución
+                                </h3>
+<p class="text-zinc-400 font-body-md text-body-md">Actualización de firmware TCU Stage 3 con optimización de clamping pressure y purga técnica con fluido de alta viscosidad.</p>
+</div>
+</div>
+<button class="mt-8 w-full border border-zinc-700 hover:border-red-600 text-white font-label-bold text-label-bold py-4 tracking-[0.2em] uppercase transition-all duration-300 flex items-center justify-center hover:bg-red-600">
+                            VER REPORTE DE LAB <span class="material-symbols-outlined ml-2">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Case 3: Tesla -->
+<div class="carbon-texture border border-zinc-800 flex flex-col group">
+<div class="relative h-64 overflow-hidden border-b border-red-600">
+<img alt="Tesla Model S Plaid" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500 group-hover:scale-105" data-alt="Silver Tesla Model S Plaid under high-intensity LED panel lights in a futuristic automotive research center with visible sensors attached to the body" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDz6phKk3wQKWsI1nZhsf0Mb7dEkwiHazhKf-sCMPGxCfMsRnqCV6bK8ZqZotYHPuUlouqfUxWZnJ5vPxfjRgcSbHXS6c4hXwNrzugSvsZgsZ4XUFzceXHeyaHgo3dGrzkrNt9zfK7WLAbIFdXfEZThSAh_IJQ--DtF1ccf94RrqJnuuEU7wWG4J1VZnGNp8SBP3JwoEFeV3nNlaau8j70vADnq59Lov67672WJvlvMVwjUBk3w_Vc8Bw-zNdgxe9F5Voepc6GC85i1"/>
+<div class="absolute top-4 right-4 bg-red-600 text-white font-mono-data text-[10px] px-2 py-1 tracking-widest">PROTOCOLO: TS-PLAID</div>
+</div>
+<div class="p-8 flex-1 flex flex-col">
+<h2 class="font-headline-md text-headline-md text-white mb-6">Tesla Model S Plaid: Gestión Térmica y Dinámica de Fluidos</h2>
+<div class="space-y-6 flex-1">
+<div>
+<h3 class="text-red-600 font-label-bold text-label-bold uppercase tracking-widest mb-2 flex items-center">
+<span class="material-symbols-outlined mr-2 text-sm">warning</span> Problema
+                                </h3>
+<p class="text-zinc-400 font-body-md text-body-md">Degradación de rendimiento (thermal throttling) tras tres ciclos de aceleración máxima consecutivos.</p>
+</div>
+<div>
+<h3 class="text-red-600 font-label-bold text-label-bold uppercase tracking-widest mb-2 flex items-center">
+<span class="material-symbols-outlined mr-2 text-sm">biotech</span> Diagnóstico
+                                </h3>
+<p class="text-zinc-400 font-body-md text-body-md">Limitación por saturación calórica en el inversor del motor trasero. Fallo en la lógica de pre-enfriamiento activo.</p>
+</div>
+<div>
+<h3 class="text-red-600 font-label-bold text-label-bold uppercase tracking-widest mb-2 flex items-center">
+<span class="material-symbols-outlined mr-2 text-sm">settings_input_component</span> Solución
+                                </h3>
+<p class="text-zinc-400 font-body-md text-body-md">Instalación de sistema de intercambio térmico auxiliar y bypass de software para gestión predictiva de celdas.</p>
+</div>
+</div>
+<button class="mt-8 w-full border border-zinc-700 hover:border-red-600 text-white font-label-bold text-label-bold py-4 tracking-[0.2em] uppercase transition-all duration-300 flex items-center justify-center hover:bg-red-600">
+                            VER REPORTE DE LAB <span class="material-symbols-outlined ml-2">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Technical Stats Section -->
+<section class="border-y border-zinc-800 bg-zinc-950 py-16">
+<div class="max-w-[1440px] mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8">
+<div class="text-center border-r border-zinc-800 last:border-r-0">
+<p class="text-red-600 font-display-xl text-4xl mb-2">1,240+</p>
+<p class="font-mono-data text-[12px] uppercase text-zinc-500 tracking-widest">Diagnósticos Completados</p>
+</div>
+<div class="text-center border-r border-zinc-800 last:border-r-0">
+<p class="text-white font-display-xl text-4xl mb-2">99.8%</p>
+<p class="font-mono-data text-[12px] uppercase text-zinc-500 tracking-widest">Precisión Predictiva</p>
+</div>
+<div class="text-center border-r border-zinc-800 last:border-r-0">
+<p class="text-white font-display-xl text-4xl mb-2">142</p>
+<p class="font-mono-data text-[12px] uppercase text-zinc-500 tracking-widest">Sensores de Grado Aero</p>
+</div>
+<div class="text-center">
+<p class="text-red-600 font-display-xl text-4xl mb-2">0</p>
+<p class="font-mono-data text-[12px] uppercase text-zinc-500 tracking-widest">Margen de Error Tolerado</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-zinc-950 border-t border-zinc-800 pt-12 pb-8">
+<div class="max-w-[1440px] mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+<div>
+<div class="text-lg font-bold text-white mb-6 uppercase tracking-tighter">MEDECAR AUTOMOTIVE LAB</div>
+<p class="text-zinc-500 font-['Space_Grotesk'] text-xs tracking-tight max-w-xs">
+                    Ingeniería forense y recalibración de alto rendimiento. Donde la ciencia se encuentra con el asfalto.
+                </p>
+</div>
+<div class="flex flex-col space-y-2">
+<p class="text-red-600 font-label-bold text-[10px] uppercase mb-4 tracking-widest">Directorio Técnico</p>
+<a class="text-zinc-500 text-xs font-mono tracking-tight hover:text-red-600 transition-colors" href="#">Ubicación</a>
+<a class="text-zinc-500 text-xs font-mono tracking-tight hover:text-red-600 transition-colors" href="#">Facebook</a>
+<a class="text-zinc-500 text-xs font-mono tracking-tight hover:text-red-600 transition-colors" href="#">Instagram</a>
+</div>
+<div class="flex flex-col space-y-2">
+<p class="text-red-600 font-label-bold text-[10px] uppercase mb-4 tracking-widest">Legal &amp; Seguridad</p>
+<a class="text-zinc-500 text-xs font-mono tracking-tight hover:text-red-600 transition-colors" href="#">Aviso Legal</a>
+<a class="text-zinc-500 text-xs font-mono tracking-tight hover:text-red-600 transition-colors" href="#">Privacidad</a>
+</div>
+</div>
+<div class="max-w-[1440px] mx-auto px-6 flex flex-col md:flex-row justify-between items-center border-t border-zinc-900 pt-8">
+<p class="font-['Space_Grotesk'] text-xs font-mono tracking-tight text-zinc-500">
+                © 2024 MEDECAR AUTOMOTIVE LAB. PROTOCOLO TÉCNICO RESERVADO.
+            </p>
+<div class="mt-4 md:mt-0 flex space-x-4">
+<span class="w-2 h-2 rounded-full bg-red-600 animate-pulse"></span>
+<span class="text-zinc-600 text-[10px] font-mono uppercase tracking-widest">Sistema Operativo v4.2.1</span>
+</div>
+</div>
+</footer>
+</body></html>

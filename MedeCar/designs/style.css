@@ -1,0 +1,22 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+
+.koko{
+    height: 0px;
+    box-shadow: 0 1px 2px blue;
+    
+}
+.koko img{
+    position: fixed;
+    height: 50px;
+    width: 320px;
+    bottom: 5px;
+    left: 25px;
+    border-color: aqua;
+    /* box-shadow: 10px 12px 22px rgba(255, 0, 0, 0.26); */
+    border-radius: 1000px;
+    object-fit: cover;
+    object-position: center;
+}

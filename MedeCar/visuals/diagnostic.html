@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link rel="stylesheet" href="../designs/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#e5e2e1",
+                        "on-background": "#e5e2e1",
+                        "on-primary-fixed": "#410000",
+                        "secondary-container": "#474747",
+                        "background": "#131313",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary-container": "#b5b5b5",
+                        "on-primary-fixed-variant": "#930100",
+                        "tertiary-container": "#909191",
+                        "outline": "#b18780",
+                        "inverse-primary": "#c00100",
+                        "on-tertiary-container": "#282a2a",
+                        "surface-tint": "#ffb4a8",
+                        "surface-container": "#20201f",
+                        "error": "#ffb4ab",
+                        "surface-bright": "#393939",
+                        "secondary-fixed": "#e2e2e2",
+                        "primary-fixed": "#ffdad4",
+                        "on-tertiary": "#2f3131",
+                        "tertiary-fixed": "#e2e2e2",
+                        "on-surface-variant": "#ebbbb4",
+                        "secondary": "#c6c6c6",
+                        "on-secondary-fixed-variant": "#474747",
+                        "outline-variant": "#603e39",
+                        "surface-container-low": "#1c1b1b",
+                        "inverse-on-surface": "#313030",
+                        "inverse-surface": "#e5e2e1",
+                        "on-primary-container": "#5c0000",
+                        "primary-fixed-dim": "#ffb4a8",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "on-primary": "#690100",
+                        "surface-container-highest": "#353535",
+                        "tertiary": "#c6c6c7",
+                        "secondary-fixed-dim": "#c6c6c6",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "primary": "#ffb4a8",
+                        "on-secondary": "#303030",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "surface": "#131313",
+                        "on-error": "#690005",
+                        "surface-container-high": "#2a2a2a",
+                        "primary-container": "#ff5540",
+                        "surface-container-lowest": "#0e0e0e",
+                        "error-container": "#93000a",
+                        "surface-dim": "#131313",
+                        "on-secondary-fixed": "#1b1b1b",
+                        "surface-variant": "#353535"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "container-max": "1440px",
+                        "xs": "8px",
+                        "base": "4px",
+                        "md": "24px",
+                        "sm": "16px",
+                        "xl": "64px",
+                        "gutter": "20px",
+                        "lg": "40px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Space Grotesk"],
+                        "mono-data": ["Space Grotesk"],
+                        "body-md": ["Space Grotesk"],
+                        "body-lg": ["Space Grotesk"],
+                        "label-bold": ["Space Grotesk"],
+                        "headline-md": ["Space Grotesk"],
+                        "display-xl": ["Space Grotesk"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "mono-data": ["14px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-bold": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                        "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "display-xl": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #000000;
+            color: #e5e2e1;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .carbon-texture {
+            background-image: linear-gradient(45deg, #0a0a0a 25%, transparent 25%), 
+                              linear-gradient(-45deg, #0a0a0a 25%, transparent 25%), 
+                              linear-gradient(45deg, transparent 75%, #0a0a0a 75%), 
+                              linear-gradient(-45deg, transparent 75%, #0a0a0a 75%);
+            background-size: 4px 4px;
+            background-color: #050505;
+        }
+        .technical-grid {
+            background-size: 40px 40px;
+            background-image: radial-gradient(circle, #1a1a1a 1px, transparent 1px);
+        }
+        .glow-red {
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body class="selection:bg-red-600 selection:text-white">
+<!-- TopNavBar -->
+<nav class="sticky top-0 z-50 border-b border-zinc-800 bg-black/90 backdrop-blur-md">
+<div class="flex justify-between items-center w-full px-6 py-4 max-w-[1440px] mx-auto">
+<div class="text-2xl font-black tracking-tighter text-white">MEDECAR</div>
+<div class="hidden md:flex space-x-8">
+<a class="font-['Space_Grotesk'] font-bold uppercase tracking-widest text-sm text-zinc-400 hover:text-white transition-colors" href="./index.html">Home</a>
+<a class="font-['Space_Grotesk'] font-bold uppercase tracking-widest text-sm text-red-600 border-b-2 border-red-600 pb-1" href="./diagnostic.html">Especialidades</a>
+<a class="font-['Space_Grotesk'] font-bold uppercase tracking-widest text-sm text-zinc-400 hover:text-white transition-colors" href="../visuals/casos.html">Casos de Éxito</a>
+<a class="font-['Space_Grotesk'] font-bold uppercase tracking-widest text-sm text-zinc-400 hover:text-white transition-colors" href="../visuals/nosotros.html">Sobre Nosotros</a>
+</div>
+<button class="bg-red-600 text-white font-bold uppercase tracking-widest text-sm px-6 py-2 rounded-sm hover:bg-white hover:text-black transition-all duration-150 active:scale-95">
+                WHATSAPP
+            </button>
+</div>
+</nav>
+<!-- Hero Section -->
+<header class="relative min-h-[819px] flex items-center overflow-hidden technical-grid border-b border-zinc-800">
+<div class="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-transparent z-10"></div>
+<img class="absolute inset-0 w-full h-full object-cover grayscale opacity-40" data-alt="Modern high-performance car engine with red details and metallic textures in a dark laboratory setting, cinematic lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGb-N_g_M3R4xmjNWw3Ex7R_JD4y0Gv8yRoIrp8kGIu1jRuvcDKOVDwNmvlETbFj6jCguUY9aPWQd-j_L73oI_-XDhNhRz-sy8Vlh0acfvI6I9O44vpCknobfTxGVYsaAhk-9VM4224A7LWg50u9nEUEywuq5cOTyLPrN_WpU0vMwJrZQRrH-OCCcMAaGuT5WAtakFSWCVg57i8E_b0koz3YFiGkpbDrKIBZkrmBmMVbSkORMWz5IaV7iIi76OleFvwCJRkzjSZlIv"/>
+<div class="relative z-20 max-w-[1440px] mx-auto px-6 w-full">
+<div class="max-w-3xl">
+<div class="inline-flex items-center space-x-2 border-l-4 border-red-600 pl-4 mb-6">
+<span class="text-red-600 font-mono-data text-mono-data uppercase">Operational Status: Optimal</span>
+</div>
+<h1 class="font-display-xl text-display-xl uppercase text-white leading-none mb-6">Protocolo <span class="text-red-600">Skyactiv</span>: Precisión Quirúrgica</h1>
+<p class="font-body-lg text-body-lg text-zinc-400 max-w-xl mb-10">
+                    Ingeniería de vanguardia aplicada al diagnóstico de alta resolución. No reparamos, calibramos según estándares de laboratorio Mazda.
+                </p>
+<div class="flex flex-col sm:flex-row gap-4">
+<button class="bg-red-600 text-white font-headline-md px-8 py-4 rounded-sm hover:bg-white hover:text-black transition-all duration-300 uppercase tracking-tighter">
+                        INICIAR DIAGNÓSTICO DE PRECISIÓN
+                    </button>
+<div class="flex items-center space-x-4 px-6 py-4 bg-zinc-900/50 backdrop-blur border border-zinc-800">
+<span class="material-symbols-outlined text-red-600">bolt</span>
+<span class="font-mono-data text-white">LATENCY: 0.04ms</span>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Technical Specs Bento Grid -->
+<section class="py-24 carbon-texture">
+<div class="max-w-[1440px] mx-auto px-6">
+<div class="mb-16">
+<h2 class="font-headline-lg text-headline-lg uppercase text-white"><span class="text-red-600">01</span> Por qué somos líderes</h2>
+<div class="h-1 w-24 bg-red-600 mt-4"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+<!-- Card 1: Compresión -->
+<div class="md:col-span-8 bg-[#0a0a0a] border border-zinc-800 p-8 relative overflow-hidden group">
+<div class="absolute top-0 left-0 w-full h-1 bg-red-600 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
+<div class="flex flex-col h-full justify-between">
+<div>
+<span class="font-mono-data text-red-600 text-xs mb-2 block">PARAM: RATIO_COMPRESSION</span>
+<h3 class="font-headline-md text-headline-md text-white mb-4 uppercase">Compresión 14.0:1</h3>
+<p class="text-zinc-400 font-body-md max-w-md">
+                                Gestionamos la relación de compresión más alta en motores de gasolina comerciales. Nuestro protocolo asegura que la mezcla aire-combustible se mantenga en el umbral crítico de eficiencia sin detonación pre-ignición.
+                            </p>
+</div>
+<div class="mt-12 flex items-end space-x-4">
+<div class="flex-1 h-32 border-b border-zinc-800 flex items-end space-x-1">
+<div class="w-2 bg-red-600/20 h-[20%]"></div>
+<div class="w-2 bg-red-600/30 h-[40%]"></div>
+<div class="w-2 bg-red-600/50 h-[70%]"></div>
+<div class="w-2 bg-red-600 h-[95%]"></div>
+<div class="w-2 bg-red-600 h-[85%]"></div>
+<div class="w-2 bg-red-600/40 h-[60%]"></div>
+</div>
+<span class="text-4xl font-black text-white">MAX</span>
+</div>
+</div>
+</div>
+<!-- Card 2: GDI -->
+<div class="md:col-span-4 bg-[#0a0a0a] border border-zinc-800 p-8 relative overflow-hidden flex flex-col justify-between">
+<span class="material-symbols-outlined text-red-600 text-5xl mb-6">cleaning_services</span>
+<div>
+<h3 class="font-headline-md text-headline-md text-white mb-2 uppercase">Descarbonización GDI</h3>
+<p class="text-zinc-400 font-body-md">
+                            Eliminación ultrasónica de residuos en válvulas de admisión directa para restaurar el flujo laminar original.
+                        </p>
+</div>
+<div class="mt-8 border-t border-zinc-800 pt-4 flex justify-between items-center">
+<span class="font-mono-data text-zinc-500">CLEAN_FACTOR</span>
+<span class="font-mono-data text-white">99.8%</span>
+</div>
+</div>
+<!-- Card 3: ECU -->
+<div class="md:col-span-4 bg-[#0a0a0a] border border-zinc-800 p-8 relative overflow-hidden group">
+<div class="absolute inset-0 opacity-10 pointer-events-none">
+<img class="w-full h-full object-cover" data-alt="Close up of a high tech circuit board with microchips and glowing traces in dark environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDv5DKZZpw1L7iCh36p5B78i84csH_EJzafET2mr2nCZvYH9HI7QexzhzlIoGToqjZAWPoc-WmxIddKRwIdME2kly3NWJQoSJk94VMdr1tij26WHxYvPb4T3yMBaTgo9yl6tPZ6T_UD5OheRxv4dq6gNKE8Bv5aV9_F1-57WGOW4Nk5cEIz6W5cj_lmJHj7B-0VZeIHR41mRdoBNn0QzMYEqoYpKxItka2TTx1QgZaZo_iLniyFmRkCz1jsUDYu84s4tz04_cOg-iqe"/>
+</div>
+<div class="relative z-10">
+<h3 class="font-headline-md text-headline-md text-white mb-2 uppercase">Módulos ECU</h3>
+<p class="text-zinc-400 font-body-md">
+                            Calibración y actualización de firmware oficial para optimizar la sincronización de inyección y chispa.
+                        </p>
+</div>
+</div>
+<!-- Card 4: Technical Table -->
+<div class="md:col-span-8 bg-zinc-950 border border-zinc-800 p-0 overflow-hidden">
+<div class="bg-zinc-900 px-6 py-3 border-b border-zinc-800 flex justify-between items-center">
+<span class="font-label-bold text-xs text-white uppercase">Data Stream: Skyactiv-G Performance Matrix</span>
+<div class="flex space-x-2">
+<div class="w-2 h-2 rounded-full bg-red-600 animate-pulse"></div>
+<div class="w-2 h-2 rounded-full bg-zinc-700"></div>
+</div>
+</div>
+<table class="w-full text-left font-mono-data text-xs">
+<thead class="bg-zinc-900/50 text-zinc-500 uppercase">
+<tr>
+<th class="px-6 py-3 border-b border-zinc-800">Variable</th>
+<th class="px-6 py-3 border-b border-zinc-800">Std Value</th>
+<th class="px-6 py-3 border-b border-zinc-800">Target Range</th>
+<th class="px-6 py-3 border-b border-zinc-800">Status</th>
+</tr>
+</thead>
+<tbody class="text-zinc-300">
+<tr class="hover:bg-zinc-900 transition-colors">
+<td class="px-6 py-4 border-b border-zinc-800 font-bold text-white">Fuel Pressure (Idle)</td>
+<td class="px-6 py-4 border-b border-zinc-800">3.5 MPa</td>
+<td class="px-6 py-4 border-b border-zinc-800">3.0 - 4.2 MPa</td>
+<td class="px-6 py-4 border-b border-zinc-800 text-red-600">CRITICAL</td>
+</tr>
+<tr class="hover:bg-zinc-900 transition-colors">
+<td class="px-6 py-4 border-b border-zinc-800 font-bold text-white">Ignition Timing</td>
+<td class="px-6 py-4 border-b border-zinc-800">12.5° BTDC</td>
+<td class="px-6 py-4 border-b border-zinc-800">10° - 15°</td>
+<td class="px-6 py-4 border-b border-zinc-800 text-green-500">NOMINAL</td>
+</tr>
+<tr class="hover:bg-zinc-900 transition-colors">
+<td class="px-6 py-4 border-b border-zinc-800 font-bold text-white">EGR Flow Rate</td>
+<td class="px-6 py-4 border-b border-zinc-800">15%</td>
+<td class="px-6 py-4 border-b border-zinc-800">12% - 18%</td>
+<td class="px-6 py-4 border-b border-zinc-800 text-green-500">NOMINAL</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<!-- Specialit Profile -->
+<section class="py-24 bg-black overflow-hidden border-y border-zinc-800">
+<div class="max-w-[1440px] mx-auto px-6">
+<div class="flex flex-col md:flex-row items-center gap-16">
+<div class="w-full md:w-1/2 relative">
+<div class="absolute -top-4 -left-4 w-24 h-24 border-t-2 border-l-2 border-red-600 z-10"></div>
+<div class="absolute -bottom-4 -right-4 w-24 h-24 border-b-2 border-r-2 border-red-600 z-10"></div>
+<img class="w-full grayscale brightness-75 hover:grayscale-0 transition-all duration-700" data-alt="Senior technical specialist with professional diagnostic gear in a clean, high-tech automotive lab environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLmLc0b-ls80-wgf9MU14pIAISo1iySfxYRx0UXVN0v5ngg10P--iaB9CH78qaL-WuvzDGhIKKRzmUP1dmWn16zAauf_STFLDQfLXZipxxn1IkHSfF6x0yB5jwGYANFw1JWOa8r7x0zONpLOoIQvvMwuzl6JZ4prkQEM_chnottCJNmZkmzGmRhzns4X-_97TUktaHuNqcdyESmuGKtbNrQzHc4Mm9hr4O_3IHIfMgMvesOqZlnX4Yvs65GxdBBZassI7PFTi5CxQX"/>
+</div>
+<div class="w-full md:w-1/2">
+<span class="text-red-600 font-mono-data text-sm tracking-widest block mb-4">DIRECTOR TÉCNICO</span>
+<h2 class="font-headline-lg text-headline-lg text-white mb-6 uppercase">Clínica de Técnicos Master</h2>
+<p class="font-body-lg text-body-lg text-zinc-400 mb-8">
+                        Liderada por especialistas certificados en protocolos Mazda Japan. Cada vehículo es tratado bajo una metodología de diagnóstico de fallo único, eliminando la sustitución innecesaria de piezas.
+                    </p>
+<ul class="space-y-4 mb-10">
+<li class="flex items-center space-x-3">
+<span class="material-symbols-outlined text-red-600">verified</span>
+<span class="text-white font-bold uppercase tracking-tight">Certificación Skyactiv Nivel III</span>
+</li>
+<li class="flex items-center space-x-3">
+<span class="material-symbols-outlined text-red-600">verified</span>
+<span class="text-white font-bold uppercase tracking-tight">Especialista en Termodinámica Aplicada</span>
+</li>
+<li class="flex items-center space-x-3">
+<span class="material-symbols-outlined text-red-600">verified</span>
+<span class="text-white font-bold uppercase tracking-tight">Master en Sistemas GDI y Electromovilidad</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- Giant CTA -->
+<section class="py-32 relative overflow-hidden">
+<div class="absolute inset-0 technical-grid opacity-20"></div>
+<div class="max-w-[1440px] mx-auto px-6 relative z-10 text-center">
+<h2 class="font-display-xl text-display-xl text-white uppercase mb-8 leading-none">¿Tu Mazda exige <span class="text-red-600">Perfección</span>?</h2>
+<p class="text-zinc-500 font-body-lg mb-12 max-w-2xl mx-auto">
+                No arriesgues la ingeniería Skyactiv en manos inexpertas. Somete tu motor al protocolo MedecaR hoy mismo.
+            </p>
+<button class="bg-red-600 text-white font-headline-lg px-12 py-6 rounded-sm glow-red hover:bg-white hover:text-black hover:scale-105 transition-all duration-300 uppercase tracking-tighter w-full max-w-3xl">
+                INICIAR DIAGNÓSTICO DE PRECISIÓN
+            </button>
+<div class="mt-12 font-mono-data text-zinc-600 text-xs tracking-[0.5em]">
+                ENCRYPTED_BOOKING_CHANNEL_ACTIVE
+            </div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-zinc-950 border-t border-zinc-800 pt-12 pb-8">
+<div class="max-w-[1440px] mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
+<div>
+<div class="text-lg font-bold text-white mb-4">MEDECAR</div>
+<p class="font-['Space_Grotesk'] text-xs font-mono tracking-tight text-zinc-500 leading-relaxed">
+                    Laboratorio automotriz de alta especialidad. Ingeniería aplicada al rendimiento extremo.
+                </p>
+</div>
+<div class="flex flex-col space-y-2">
+<a class="font-['Space_Grotesk'] text-xs font-mono tracking-tight text-zinc-500 hover:text-red-600 transition-colors uppercase" href="#">Ubicación</a>
+<a class="font-['Space_Grotesk'] text-xs font-mono tracking-tight text-zinc-500 hover:text-red-600 transition-colors uppercase" href="#">Facebook</a>
+<a class="font-['Space_Grotesk'] text-xs font-mono tracking-tight text-zinc-500 hover:text-red-600 transition-colors uppercase" href="#">Instagram</a>
+</div>
+<div class="flex flex-col space-y-2">
+<a class="font-['Space_Grotesk'] text-xs font-mono tracking-tight text-zinc-500 hover:text-red-600 transition-colors uppercase" href="#">Aviso Legal</a>
+<a class="font-['Space_Grotesk'] text-xs font-mono tracking-tight text-zinc-500 hover:text-red-600 transition-colors uppercase" href="#">Privacidad</a>
+</div>
+</div>
+<div class="max-w-[1440px] mx-auto px-6 mt-12 pt-8 border-t border-zinc-900 text-center">
+<p class="font-['Space_Grotesk'] text-xs font-mono tracking-tight text-zinc-500">
+                © 2024 MEDECAR AUTOMOTIVE LAB. PROTOCOLO TÉCNICO RESERVADO.
+            </p>
+</div>
+</footer>
+</body></html>
